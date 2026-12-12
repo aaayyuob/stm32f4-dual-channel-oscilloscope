@@ -53,8 +53,10 @@ The custom STM32F429 oscilloscope was tested in parallel against a **DE LORENZO 
 ### Amplitude Offset Explanation (`~0.3 V`)
 The Python GUI converts 12-bit ADC readings (`0–4095`) assuming a nominal reference voltage of `VREF = 3.30 V`. When powering the **STM32F429I-DISC1** via USB, the onboard Schottky protection diode reduces the actual analog supply (`VDDA`) to approximately **`2.95 V – 3.00 V`**. Scaling the measured voltage by the actual supply ratio (`3.06 V × 2.95 / 3.30 ≈ 2.73 V`) matches the reference oscilloscope reading (`2.72 V`).
 
-### Benchtop Reference Oscilloscope Capture
-![DE LORENZO Reference Oscilloscope Capture](docs/benchtop-oscilloscope.png)
+### GUI & Benchtop Oscilloscope Captures
+| Python Desktop Oscilloscope GUI | DE LORENZO Reference Oscilloscope |
+| :---: | :---: |
+| ![Python Oscilloscope GUI](docs/gui-preview.png) | ![DE LORENZO Reference Oscilloscope](docs/benchtop-oscilloscope.png) |
 
 ## How to Run
 1. **Flash the Firmware:** Open `firmware/main.c` in **STM32CubeIDE**, build the project, and flash it to the `STM32F429I-DISC1` board.
